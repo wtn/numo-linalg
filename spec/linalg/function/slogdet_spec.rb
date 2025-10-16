@@ -17,5 +17,12 @@ RSpec.describe Numo::Linalg do
       logdet = Math.log(described_class.eigvals(mat_b).prod.abs)
       expect((described_class.slogdet(mat_b)[1] - logdet).abs).to be < ERR_TOL
     end
+
+    it 'returns zero sign and negative infinity for singular matrix' do
+      singular_mat = Numo::DFloat[[1, 2], [2, 4]]
+      sign, logdet = described_class.slogdet(singular_mat)
+      expect(sign).to eq(0)
+      expect(logdet).to eq(-Float::INFINITY)
+    end
   end
 end
